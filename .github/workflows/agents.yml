@@ -4,9 +4,11 @@
 # Opcionais: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
 name: Agentes OLV
 
+# PAUSADO: o agendamento está desligado até o banco (DATABASE_URL) ser configurado.
+# Para religar, remova o "#" das duas linhas de schedule abaixo.
 on:
-  schedule:
-    - cron: "17 * * * *" # minuto 17 de cada hora (evita o pico do minuto 0)
+  # schedule:
+  #   - cron: "17 * * * *" # minuto 17 de cada hora (evita o pico do minuto 0)
   workflow_dispatch: {}
 
 concurrency:
