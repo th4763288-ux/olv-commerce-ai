@@ -1,0 +1,17 @@
+{
+  "name": "olv-commerce-ai",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm --parallel -r dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "db:generate": "pnpm --filter @olv/core db:generate",
+    "db:migrate": "pnpm --filter @olv/core db:migrate",
+    "db:seed": "pnpm --filter @olv/core db:seed",
+    "agents:once": "pnpm --filter @olv/core agents:once",
+    "agents:forever": "pnpm --filter @olv/core agents:forever"
+  }
+}

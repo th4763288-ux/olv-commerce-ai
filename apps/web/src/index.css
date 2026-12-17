@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --color-ink-950: #060607;
+  --color-ink-900: #0a0a0b;
+  --color-ink-850: #0f0f11;
+  --color-ink-800: #141417;
+  --color-ink-700: #1c1c21;
+  --color-ink-600: #2a2a31;
+  --color-gold-100: #f8edc8;
+  --color-gold-200: #f0dc98;
+  --color-gold-300: #e5c766;
+  --color-gold-400: #d4af37;
+  --color-gold-500: #b8922a;
+  --color-gold-600: #8a6d1d;
+  --color-silver-100: #f4f5f7;
+  --color-silver-200: #dfe2e7;
+  --color-silver-300: #c3c8d0;
+  --color-silver-400: #9aa1ac;
+  --color-silver-500: #6f7681;
+}
+
+html { background: var(--color-ink-900); color-scheme: dark; }
+body { @apply bg-ink-900 text-silver-200 font-sans antialiased; }
+
+@utility text-gold { @apply bg-gradient-to-br from-gold-100 via-gold-400 to-gold-600 bg-clip-text text-transparent; }
+@utility text-silver { @apply bg-gradient-to-br from-white via-silver-300 to-silver-500 bg-clip-text text-transparent; }
+@utility card { @apply rounded-2xl border border-white/[0.06] bg-gradient-to-b from-ink-800/90 to-ink-850/90 shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset]; }
+@utility card-gold { @apply rounded-2xl border border-gold-400/25 bg-gradient-to-b from-ink-800 to-ink-850 shadow-[0_0_40px_-12px_rgba(212,175,55,0.35)]; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed; }
+@utility btn-gold { @apply btn bg-gradient-to-br from-gold-200 via-gold-400 to-gold-500 text-ink-950 hover:brightness-110 hover:shadow-[0_0_24px_-4px_rgba(212,175,55,0.6)]; }
+@utility btn-ghost { @apply btn border border-white/10 bg-white/[0.03] text-silver-200 hover:border-gold-400/40 hover:text-gold-200; }
+@utility btn-danger { @apply btn border border-red-500/30 bg-red-500/10 text-red-300 hover:bg-red-500/20; }
+@utility input { @apply w-full rounded-xl border border-white/10 bg-ink-950/70 px-3.5 py-2.5 text-sm text-silver-100 placeholder:text-silver-500 outline-none transition focus:border-gold-400/60 focus:ring-2 focus:ring-gold-400/15; }
+@utility label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-silver-400; }
+@utility badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide; }
+@utility hairline { @apply h-px bg-gradient-to-r from-transparent via-gold-400/40 to-transparent; }
+
+.bg-grid {
+  background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.animate-fade-up { animation: fade-up 0.5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.animate-pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .animate-fade-up, .animate-pulse-dot { animation: none; } }

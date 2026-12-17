@@ -1,0 +1,36 @@
+# Executa os agentes de hora em hora na nuvem do GitHub (gratuito).
+# Funciona com seu computador desligado e sem o Claude Code.
+# Segredos necessários (Settings > Secrets and variables > Actions): DATABASE_URL
+# Opcionais: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+name: Agentes OLV
+
+on:
+  schedule:
+    - cron: "17 * * * *" # minuto 17 de cada hora (evita o pico do minuto 0)
+  workflow_dispatch: {}
+
+concurrency:
+  group: agentes
+  cancel-in-progress: false
+
+jobs:
+  ciclo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Migrar banco (idempotente)
+        run: pnpm db:migrate
+        env: { DATABASE_URL: "${{ secrets.DATABASE_URL }}" }
+      - name: Rodar ciclo dos agentes
+        run: pnpm agents:once
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_MAX_MS: "600000"
+          DB_POOL_MAX: "2"
